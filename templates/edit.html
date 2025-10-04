@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Update Student</title>
+ <!-- Link external CSS -->
+<link rel="stylesheet" href="{{url_for('static',filename='edit.css')}}">
+</head>
+<body>
+ <form method='POST'>
+  <h2>Update Student</h2>
+  <label for="">Name</label>
+  <input type="text" name="name" value={{Students.name}}>
+  <label for="">Email</label>
+  <input type="text" name="email" value={{Students.email}}>
+  <label for="">Age</label>
+  <input type="text" name="age" value={{Students.age}}>
+  <button>Update</button>
+ </form>
+</body>
+</html>

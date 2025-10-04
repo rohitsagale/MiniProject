@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>All Students List</title>
+ <link rel="stylesheet" href="{{url_for('static',filename='all_list.css')}}">
+</head>
+<body>
+ <h1>ALL LIST</h1>
+ <table>
+  <thead>
+   <tr>
+    <th>No</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Age</th>
+    <th>Action</th>
+   </tr>
+  </thead>
+  <tbody>
+   {% for i in Students %}
+    <tr>
+     <td data-label="No">{{loop.index}}</td>
+     <td data-label="Name">{{i.name}}</td>
+     <td data-label="Email">{{i.email}}</td>
+     <td data-label="Age">{{i.age}}</td>
+     <td data-label="Action">
+        <a class="btn delete-btn" href="{{url_for('Edit_student',index=loop.index0)}}">Edit</a>
+        <a class="btn delete-btn" href="{{url_for('delete_student',index=loop.index0)}}">Delete</a>
+     </td>
+    </tr>
+   {% endfor %}
+  </tbody>
+ </table>
+</body>
+</html>
